@@ -566,3 +566,16 @@ app.listen(PORT, () => {
   // تحديث السياق كل دقيقة
   setInterval(updateMarketContext, 60000);
 });
+
+// ============================================================
+// KEEP ALIVE — منع Render من النوم
+// ============================================================
+function keepAlive() {
+  const url = process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
+  fetch(`${url}/`)
+    .then(() => console.log('💓 Keep-alive ping'))
+    .catch(e => console.log('⚠️ Keep-alive failed:', e.message));
+}
+
+// ping كل 14 دقيقة
+setInterval(keepAlive, 14 * 60 * 1000);
